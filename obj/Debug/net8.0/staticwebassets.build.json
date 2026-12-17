@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "IK6d9CyZ6Irg7IXyiSZjHcTDHe1f38Zj64tVEiQ6cNw=",
+  "Source": "EtapaDosAPI",
+  "BasePath": "_content/EtapaDosAPI",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
