@@ -1,0 +1,160 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\config\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:config\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\models\\criteriodeaceptacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:models\\criteriodeaceptacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\models\\historiadeusuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:models\\historiadeusuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\models\\colaboracion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:models\\colaboracion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\models\\proyecto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:models\\proyecto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\models\\rol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:models\\rol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\models\\enums.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:models\\enums.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Config\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "Config\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Config\\AppDbContext.cs",
+              "RelativeToolTip": "Config\\AppDbContext.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAADwvzAAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T23:52:53.27Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Proyecto.cs",
+              "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\Proyecto.cs",
+              "RelativeDocumentMoniker": "Models\\Proyecto.cs",
+              "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\Proyecto.cs",
+              "RelativeToolTip": "Models\\Proyecto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T23:42:57.831Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Colaboracion.cs",
+              "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\Colaboracion.cs",
+              "RelativeDocumentMoniker": "Models\\Colaboracion.cs",
+              "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\Colaboracion.cs",
+              "RelativeToolTip": "Models\\Colaboracion.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwBoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T23:42:22.63Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Usuario.cs",
+              "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\Usuario.cs",
+              "RelativeDocumentMoniker": "Models\\Usuario.cs",
+              "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\Usuario.cs",
+              "RelativeToolTip": "Models\\Usuario.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T23:40:58.589Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Rol.cs",
+              "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\Rol.cs",
+              "RelativeDocumentMoniker": "Models\\Rol.cs",
+              "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\Rol.cs",
+              "RelativeToolTip": "Models\\Rol.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T23:40:06.004Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HistoriaDeUsuario.cs",
+              "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\HistoriaDeUsuario.cs",
+              "RelativeDocumentMoniker": "Models\\HistoriaDeUsuario.cs",
+              "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\HistoriaDeUsuario.cs",
+              "RelativeToolTip": "Models\\HistoriaDeUsuario.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAmwB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T23:37:57.747Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CriterioDeAceptacion.cs",
+              "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\CriterioDeAceptacion.cs",
+              "RelativeDocumentMoniker": "Models\\CriterioDeAceptacion.cs",
+              "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\CriterioDeAceptacion.cs",
+              "RelativeToolTip": "Models\\CriterioDeAceptacion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T21:11:00.755Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Enums.cs",
+              "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\Enums.cs",
+              "RelativeDocumentMoniker": "Models\\Enums.cs",
+              "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\Enums.cs",
+              "RelativeToolTip": "Models\\Enums.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T21:08:44.662Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
