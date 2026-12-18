@@ -16,11 +16,14 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IRepository<HistoriaDeUsuario>, Repository<HistoriaDeUsuario>>();
 builder.Services.AddScoped<IRepository<Proyecto>, Repository<Proyecto>>();
 builder.Services.AddScoped<IRepository<Colaboracion>, Repository<Colaboracion>>();
+builder.Services.AddScoped<IRepository<CriterioDeAceptacion>, Repository<CriterioDeAceptacion>>();
+
 
 // Servicios de dominio (cada servicio encapsula su repositorio y expone sus reglas).
 builder.Services.AddScoped<ProyectosService>();
 builder.Services.AddScoped<ColaboracionesService>();
 builder.Services.AddScoped<HistoriaDeUsuarioService>();
+builder.Services.AddScoped<CriteriosAceptacionService>();
 
 // Conexión a SQL Server mediante Entity Framework Core.
 builder.Services.AddDbContext<AppDbContext>(options =>

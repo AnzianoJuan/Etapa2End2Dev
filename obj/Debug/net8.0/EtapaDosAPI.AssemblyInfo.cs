@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EtapaDosAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c56425f5d38a790eaae1da7357e2094bc105f100")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+51fe0a969d0a6d32c625e5be9da8cc134eb1b2d4")]
 [assembly: System.Reflection.AssemblyProductAttribute("EtapaDosAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EtapaDosAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

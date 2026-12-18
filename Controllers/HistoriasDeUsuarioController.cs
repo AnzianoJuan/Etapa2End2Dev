@@ -150,6 +150,55 @@ namespace EtapaDosAPI.Controllers
         }
 
         /// <summary>
+        /// Actualiza los datos base y los criterios de aceptación de una historia de usuario (RF-05).
+        /// </summary>
+        [HttpPut("{idHistoria:int}")]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status500InternalServerError)]
+        public async Task<ActionResult<Respuesta>> ActualizarHistoriaDeUsuario(
+            [FromRoute] int idHistoria,
+            [FromBody] ActualizarHistoriaDTO dto)
+        {
+            try
+            {
+                // Obtenemos el Id del usuario autenticado desde el contexto/token (mismo helper que usás en el resto del controller).
+                var idUsuarioSolicitante = ObtenerIdUsuarioActual();
+
+                // Delegamos toda la validación y los cambios (historia + criterios) al service.
+                var historiaActualizada = await _service.ActualizarHistoriaDeUsuario(
+                    idHistoria,
+                    dto,
+                    idUsuarioSolicitante
+                );
+
+                RespuestaExito exito = new RespuestaExito(
+                    "Historia de usuario actualizada correctamente.",
+                    HttpStatusCode.OK,
+                    historiaActualizada
+                );
+
+                return StatusCode((int)exito.CodigoEstado, exito.Res);
+            }
+            catch (RespuestaError error)
+            {
+                // Errores de negocio controlados (400, 403, 404, etc.).
+                return StatusCode((int)error.CodigoEstado, error.Res);
+            }
+            catch (Exception error)
+            {
+                // Fallo inesperado del servidor.
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new Respuesta(error.Message)
+                );
+            }
+        }
+
+
+        /// <summary>
         /// Devuelve temporalmente el ID de un usuario de prueba mientras no se integra JWT.
         /// Usá 2 para probar como Usuario Admin o 3 para probar como Usuario Miembro.
         /// </summary>

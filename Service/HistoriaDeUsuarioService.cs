@@ -12,25 +12,30 @@ public class HistoriaDeUsuarioService
     private readonly IRepository<HistoriaDeUsuario> _historiaRepo;
     private readonly ProyectosService _proyectosService;
     private readonly ColaboracionesService _colaboracionesService;
+    private readonly CriteriosAceptacionService _criteriosService;
 
     public HistoriaDeUsuarioService(
         IRepository<HistoriaDeUsuario> historiaRepo,
         ProyectosService proyectosService,
-        ColaboracionesService colaboracionesService)
+        ColaboracionesService colaboracionesService,
+        CriteriosAceptacionService criteriosService)
     {
         _historiaRepo = historiaRepo;
         _proyectosService = proyectosService;
         _colaboracionesService = colaboracionesService;
+        _criteriosService = criteriosService;
     }
 
     public async Task<HistoriaResponseDto> CrearHistoriaDeUsuarioAsync(CrearHistoriaDto dto, int idUsuarioSolicitante)
     {
+        // 1. Validaciones delegadas.
         await _proyectosService.ObtenerProyectoPorId(dto.IdProyecto);
         await _colaboracionesService.ValidarPertenencia(dto.IdProyecto, idUsuarioSolicitante);
 
         if (dto.IdResponsable.HasValue)
             await _colaboracionesService.ValidarResponsableEsColaborador(dto.IdProyecto, dto.IdResponsable.Value);
 
+        // 2. Creamos la historia para tener su Id.
         var historia = new HistoriaDeUsuario
         {
             Titulo = dto.Titulo.Trim(),
@@ -40,20 +45,92 @@ public class HistoriaDeUsuarioService
             IdProyecto = dto.IdProyecto,
             IdResponsable = dto.IdResponsable,
             Archivada = false,
-            FechaUltimaActualizacion = DateTime.UtcNow,
-            CriteriosAceptacion = dto.CriteriosAceptacion
-                .Where(desc => !string.IsNullOrWhiteSpace(desc))
-                .Select(desc => new CriterioDeAceptacion
-                {
-                    Descripcion = desc.Trim(),
-                    Cumplido = false
-                })
-                .ToList()
+            FechaUltimaActualizacion = DateTime.UtcNow
         };
 
         var creada = await _historiaRepo.CrearUno(historia);
 
-        return MapearAResponseDto(creada);
+        // 3. Creamos los criterios delegando al service (sin .Add() manual para no duplicar).
+        var criteriosCreados = new List<CriterioResponseDto>();
+        foreach (var desc in dto.CriteriosAceptacion.Where(d => !string.IsNullOrWhiteSpace(d)))
+        {
+            var criterio = await _criteriosService.CrearCriterio(creada.Id, desc);
+            criteriosCreados.Add(new CriterioResponseDto
+            {
+                Id = criterio.Id,
+                Descripcion = criterio.Descripcion,
+                Cumplido = criterio.Cumplido
+            });
+        }
+
+        // 4. Armamos el DTO final usando esa lista limpia.
+        var response = MapearAResponseDto(creada);
+        response.CriteriosAceptacion = criteriosCreados;
+        return response;
+    }
+
+    public async Task<HistoriaResponseDto> ActualizarHistoriaDeUsuario(
+     int idHistoria,
+     ActualizarHistoriaDTO dto,
+     int idUsuarioSolicitante)
+    {
+        var historia = await _historiaRepo.ObtenerUno(
+            h => h.Id == idHistoria,
+            includes: [h => h.CriteriosAceptacion]
+        );
+        if (historia is null)
+            throw new RespuestaError("La historia de usuario no existe.", HttpStatusCode.NotFound);
+
+        await _proyectosService.ObtenerProyectoPorId(historia.IdProyecto);
+        await _colaboracionesService.ValidarPertenencia(historia.IdProyecto, idUsuarioSolicitante);
+
+        if (dto.IdResponsable.HasValue)
+            await _colaboracionesService.ValidarResponsableEsColaborador(historia.IdProyecto, dto.IdResponsable.Value);
+
+        historia.Titulo = dto.Titulo.Trim();
+        historia.Descripcion = dto.Descripcion.Trim();
+        historia.Prioridad = dto.Prioridad;
+        historia.IdResponsable = dto.IdResponsable;
+        historia.FechaUltimaActualizacion = DateTime.UtcNow;
+
+        await _historiaRepo.ActualizarUno(historia);
+
+        foreach (var item in dto.CriteriosAceptacion)
+        {
+            if (item.Eliminar)
+            {
+                if (!item.Id.HasValue)
+                    throw new RespuestaError("Para eliminar un criterio debés indicar su Id.", HttpStatusCode.BadRequest);
+
+                await _criteriosService.EliminarCriterio(historia.Id, item.Id.Value);
+                historia.CriteriosAceptacion.RemoveAll(c => c.Id == item.Id.Value);
+                continue;
+            }
+
+            if (item.Id.HasValue && item.Id.Value > 0)
+            {
+                if (string.IsNullOrWhiteSpace(item.Descripcion))
+                    throw new RespuestaError("La descripción del criterio no puede estar vacía.", HttpStatusCode.BadRequest);
+
+                var editado = await _criteriosService.ActualizarCriterio(historia.Id, item.Id.Value, item.Descripcion);
+                var idx = historia.CriteriosAceptacion.FindIndex(c => c.Id == item.Id.Value);
+                if (idx >= 0)
+                    historia.CriteriosAceptacion[idx] = editado;
+                continue;
+            }
+
+            if (!string.IsNullOrWhiteSpace(item.Descripcion))
+            {
+                await _criteriosService.CrearCriterio(historia.Id, item.Descripcion);
+            }
+        }
+
+        var response = MapearAResponseDto(historia);
+        response.CriteriosAceptacion = response.CriteriosAceptacion
+            .DistinctBy(c => c.Id)
+            .ToList();
+
+        return response;
     }
 
     public async Task<List<HistoriaResumenDTO>> ObtenerHistoriasDeUsuarioPorProyecto(int idProyecto, int idUsuarioSolicitante)
