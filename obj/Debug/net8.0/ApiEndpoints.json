@@ -63,6 +63,59 @@
   },
   {
     "ContainingType": "EtapaDosAPI.Controllers.HistoriasDeUsuarioController",
+    "Method": "ObtenerDetalleHistoriaDeUsuarioPorId",
+    "RelativePath": "api/HistoriasDeUsuario/{idHistoria}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idHistoria",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "EtapaDosAPI.Utils.Respuestas.Respuesta",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 500
+      },
+      {
+        "Type": "EtapaDosAPI.Utils.Respuestas.Respuesta",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "EtapaDosAPI.Utils.Respuestas.Respuesta",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 403
+      },
+      {
+        "Type": "EtapaDosAPI.Utils.Respuestas.Respuesta",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 404
+      }
+    ]
+  },
+  {
+    "ContainingType": "EtapaDosAPI.Controllers.HistoriasDeUsuarioController",
     "Method": "ObtenerHistoriasDeUsuarioPorProyecto",
     "RelativePath": "api/HistoriasDeUsuario/proyecto/{idProyecto}",
     "HttpMethod": "GET",

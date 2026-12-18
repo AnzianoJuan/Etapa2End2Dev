@@ -107,6 +107,48 @@ namespace EtapaDosAPI.Controllers
             }
         }
 
+
+        /// <summary>
+        /// Obtiene el detalle completo de una historia de usuario por su ID.
+        /// </summary>
+        /// <param name="idHistoria">ID de la historia de usuario.</param>
+        /// <returns>Detalle de la historia incluyendo criterios de aceptación.</returns>
+        [HttpGet("{idHistoria:int}")]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<Respuesta>> ObtenerDetalleHistoriaDeUsuarioPorId([FromRoute] int idHistoria)
+        {
+            try
+            {
+                var idUsuarioSolicitante = ObtenerIdUsuarioActual();
+
+                var historia = await _service.ObtenerDetalleHistoriaDeUsuarioPorId(idHistoria, idUsuarioSolicitante);
+
+                RespuestaExito exito = new RespuestaExito(
+                    "Detalle de la historia de usuario obtenido correctamente.",
+                    HttpStatusCode.OK,
+                    historia
+                );
+
+                return StatusCode((int)exito.CodigoEstado, exito.Res);
+            }
+            catch (RespuestaError error)
+            {
+                return StatusCode(
+                    (int)error.CodigoEstado,
+                    error.Res
+                );
+            }
+            catch (Exception error)
+            {
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new Respuesta(error.Message)
+                );
+            }
+        }
+
         /// <summary>
         /// Devuelve temporalmente el ID de un usuario de prueba mientras no se integra JWT.
         /// Usá 2 para probar como Usuario Admin o 3 para probar como Usuario Miembro.

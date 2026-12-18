@@ -101,6 +101,28 @@ public class HistoriaDeUsuarioService
             .ToList();
     }
 
+    public async Task<HistoriaResponseDto> ObtenerDetalleHistoriaDeUsuarioPorId(int idHistoria, int idUsuarioSolicitante)
+    {
+        var historia = await _historiaRepo.ObtenerUno(
+            h => h.Id == idHistoria,
+            includes: [h => h.CriteriosAceptacion]
+        );
+        if (historia is null)
+            throw new RespuestaError("La historia de usuario no existe.", HttpStatusCode.NotFound);
+
+        var proyecto = await _proyectoRepo.ObtenerUno(p => p.Id == historia.IdProyecto);
+        if (proyecto is null)
+            throw new RespuestaError("El proyecto asociado no existe.", HttpStatusCode.NotFound);
+
+        var colaboracion = await _colaboracionRepo.ObtenerUno(
+            c => c.IdProyecto == historia.IdProyecto && c.IdUsuario == idUsuarioSolicitante
+        );
+        if (colaboracion is null)
+            throw new RespuestaError("El usuario no pertenece al proyecto.", HttpStatusCode.Forbidden);
+
+        return MapearAResponseDto(historia);
+    }
+
     private static HistoriaResponseDto MapearAResponseDto(HistoriaDeUsuario historia) => new()
     {
         Id = historia.Id,
