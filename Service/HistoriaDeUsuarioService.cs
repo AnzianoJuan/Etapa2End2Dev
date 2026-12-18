@@ -10,42 +10,26 @@ namespace EtapaDosAPI.Services;
 public class HistoriaDeUsuarioService
 {
     private readonly IRepository<HistoriaDeUsuario> _historiaRepo;
-    private readonly IRepository<Proyecto> _proyectoRepo;
-    private readonly IRepository<Colaboracion> _colaboracionRepo;
+    private readonly ProyectosService _proyectosService;
+    private readonly ColaboracionesService _colaboracionesService;
 
     public HistoriaDeUsuarioService(
         IRepository<HistoriaDeUsuario> historiaRepo,
-        IRepository<Proyecto> proyectoRepo,
-        IRepository<Colaboracion> colaboracionRepo)
+        ProyectosService proyectosService,
+        ColaboracionesService colaboracionesService)
     {
         _historiaRepo = historiaRepo;
-        _proyectoRepo = proyectoRepo;
-        _colaboracionRepo = colaboracionRepo;
+        _proyectosService = proyectosService;
+        _colaboracionesService = colaboracionesService;
     }
 
     public async Task<HistoriaResponseDto> CrearHistoriaDeUsuarioAsync(CrearHistoriaDto dto, int idUsuarioSolicitante)
     {
-        var proyecto = await _proyectoRepo.ObtenerUno(p => p.Id == dto.IdProyecto);
-        if (proyecto is null)
-            throw new RespuestaError("El proyecto especificado no existe.", HttpStatusCode.NotFound);
-
-        var colaboracion = await _colaboracionRepo.ObtenerUno(
-            c => c.IdProyecto == dto.IdProyecto && c.IdUsuario == idUsuarioSolicitante,
-            includes: [c => c.Rol!]
-        );
-
-        if (colaboracion is null)
-            throw new RespuestaError("El usuario no pertenece al proyecto.", HttpStatusCode.Forbidden);
+        await _proyectosService.ObtenerProyectoPorId(dto.IdProyecto);
+        await _colaboracionesService.ValidarPertenencia(dto.IdProyecto, idUsuarioSolicitante);
 
         if (dto.IdResponsable.HasValue)
-        {
-            var responsableEsColaborador = await _colaboracionRepo.ObtenerUno(
-                c => c.IdProyecto == dto.IdProyecto && c.IdUsuario == dto.IdResponsable.Value
-            );
-
-            if (responsableEsColaborador is null)
-                throw new RespuestaError("El responsable asignado debe ser colaborador del proyecto.", HttpStatusCode.BadRequest);
-        }
+            await _colaboracionesService.ValidarResponsableEsColaborador(dto.IdProyecto, dto.IdResponsable.Value);
 
         var historia = new HistoriaDeUsuario
         {
@@ -74,15 +58,8 @@ public class HistoriaDeUsuarioService
 
     public async Task<List<HistoriaResumenDTO>> ObtenerHistoriasDeUsuarioPorProyecto(int idProyecto, int idUsuarioSolicitante)
     {
-        var proyecto = await _proyectoRepo.ObtenerUno(p => p.Id == idProyecto);
-        if (proyecto is null)
-            throw new RespuestaError("El proyecto especificado no existe.", HttpStatusCode.NotFound);
-
-        var colaboracion = await _colaboracionRepo.ObtenerUno(
-            c => c.IdProyecto == idProyecto && c.IdUsuario == idUsuarioSolicitante
-        );
-        if (colaboracion is null)
-            throw new RespuestaError("El usuario no pertenece al proyecto.", HttpStatusCode.Forbidden);
+        await _proyectosService.ObtenerProyectoPorId(idProyecto);
+        await _colaboracionesService.ValidarPertenencia(idProyecto, idUsuarioSolicitante);
 
         var historias = await _historiaRepo.ObtenerTodos(
             h => h.IdProyecto == idProyecto
@@ -110,15 +87,8 @@ public class HistoriaDeUsuarioService
         if (historia is null)
             throw new RespuestaError("La historia de usuario no existe.", HttpStatusCode.NotFound);
 
-        var proyecto = await _proyectoRepo.ObtenerUno(p => p.Id == historia.IdProyecto);
-        if (proyecto is null)
-            throw new RespuestaError("El proyecto asociado no existe.", HttpStatusCode.NotFound);
-
-        var colaboracion = await _colaboracionRepo.ObtenerUno(
-            c => c.IdProyecto == historia.IdProyecto && c.IdUsuario == idUsuarioSolicitante
-        );
-        if (colaboracion is null)
-            throw new RespuestaError("El usuario no pertenece al proyecto.", HttpStatusCode.Forbidden);
+        await _proyectosService.ObtenerProyectoPorId(historia.IdProyecto);
+        await _colaboracionesService.ValidarPertenencia(historia.IdProyecto, idUsuarioSolicitante);
 
         return MapearAResponseDto(historia);
     }
