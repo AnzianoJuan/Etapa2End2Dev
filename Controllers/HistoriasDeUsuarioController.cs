@@ -1,0 +1,119 @@
+﻿using System.Net;
+using EtapaDosAPI.DTOs;
+using EtapaDosAPI.Services;
+using EtapaDosAPI.Utils.Respuestas;
+using Microsoft.AspNetCore.Mvc;
+
+namespace EtapaDosAPI.Controllers
+{
+    /// <summary>
+    /// Controlador encargado de gestionar las historias de usuario (RF-05).
+    /// </summary>
+    [Route("api/[controller]")]
+    [ApiController]
+    [ProducesResponseType(typeof(Respuesta), StatusCodes.Status500InternalServerError)]
+    public class HistoriasDeUsuarioController : ControllerBase
+    {
+        private readonly HistoriaDeUsuarioService _service;
+
+        /// <summary>
+        /// Inyecta el servicio de historias de usuario.
+        /// </summary>
+        public HistoriasDeUsuarioController(HistoriaDeUsuarioService service)
+        {
+            _service = service;
+        }
+
+        /// <summary>
+        /// Crea una nueva historia de usuario dentro de un proyecto.
+        /// </summary>
+        /// <param name="crearDto">Datos de entrada para crear la historia.</param>
+        /// <returns>Respuesta estandarizada con la historia creada.</returns>
+        [HttpPost]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<Respuesta>> CrearHistoria([FromBody] CrearHistoriaDto crearDto)
+        {
+            try
+            {
+                var idUsuarioSolicitante = ObtenerIdUsuarioActual();
+
+                var historiaCreada = await _service.CrearHistoriaDeUsuarioAsync(crearDto, idUsuarioSolicitante);
+
+                RespuestaExito exito = new RespuestaExito(
+                    "Historia de usuario creada correctamente!",
+                    HttpStatusCode.Created,
+                    historiaCreada
+                );
+
+                return StatusCode((int)exito.CodigoEstado, exito.Res);
+            }
+            catch (RespuestaError error)
+            {
+                return StatusCode(
+                    (int)error.CodigoEstado,
+                    error.Res
+                );
+            }
+            catch (Exception error)
+            {
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new Respuesta(error.Message)
+                );
+            }
+        }
+
+        /// <summary>
+        /// Obtiene el listado resumido de historias de usuario de un proyecto.
+        /// </summary>
+        /// <param name="idProyecto">ID del proyecto en la base de datos.</param>
+        /// <returns>Lista resumida sin exponer el ID real de cada historia.</returns>
+        [HttpGet("proyecto/{idProyecto:int}")]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<Respuesta>> ObtenerHistoriasDeUsuarioPorProyecto([FromRoute] int idProyecto)
+        {
+            try
+            {
+                var idUsuarioSolicitante = ObtenerIdUsuarioActual();
+
+                var historias = await _service.ObtenerHistoriasDeUsuarioPorProyecto(idProyecto, idUsuarioSolicitante);
+
+                RespuestaExito exito = new RespuestaExito(
+                    "Historias de usuario obtenidas correctamente.",
+                    HttpStatusCode.OK,
+                    historias
+                );
+
+                return StatusCode((int)exito.CodigoEstado, exito.Res);
+            }
+            catch (RespuestaError error)
+            {
+                return StatusCode(
+                    (int)error.CodigoEstado,
+                    error.Res
+                );
+            }
+            catch (Exception error)
+            {
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new Respuesta(error.Message)
+                );
+            }
+        }
+
+        /// <summary>
+        /// Devuelve temporalmente el ID de un usuario de prueba mientras no se integra JWT.
+        /// Usá 2 para probar como Usuario Admin o 3 para probar como Usuario Miembro.
+        /// </summary>
+        private int ObtenerIdUsuarioActual()
+        {
+            return 2;
+        }
+    }
+}
