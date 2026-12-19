@@ -7,6 +7,10 @@
       "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:service\\historiadeusuarioservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\dtos\\historiaresumendto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:dtos\\historiaresumendto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\controllers\\historiasdeusuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:controllers\\historiasdeusuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -45,10 +49,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\dtos\\criterioresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:dtos\\criterioresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\dtos\\historiaresumendto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|solutionrelative:dtos\\historiaresumendto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9F59700E-3910-4F68-A087-7F7ED5D34934}|EtapaDosAPI.csproj|c:\\users\\juani\\desktop\\end2dev\\etapa2end2dev-code\\etapadosapi\\dtos\\crearhistoriadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -114,7 +114,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -122,20 +122,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ActualizarCriterioDTO.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\DTOs\\ActualizarCriterioDTO.cs",
-              "RelativeDocumentMoniker": "DTOs\\ActualizarCriterioDTO.cs",
-              "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\DTOs\\ActualizarCriterioDTO.cs",
-              "RelativeToolTip": "DTOs\\ActualizarCriterioDTO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAzAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T15:46:17.842Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "ActualizarHistoriaUsuarioDTO.cs",
               "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\DTOs\\ActualizarHistoriaUsuarioDTO.cs",
               "RelativeDocumentMoniker": "DTOs\\ActualizarHistoriaUsuarioDTO.cs",
@@ -143,12 +130,11 @@
               "RelativeToolTip": "DTOs\\ActualizarHistoriaUsuarioDTO.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T15:43:34.036Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-18T15:43:34.036Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "ColaboracionesServices.cs",
               "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Service\\ColaboracionesServices.cs",
               "RelativeDocumentMoniker": "Service\\ColaboracionesServices.cs",
@@ -156,8 +142,7 @@
               "RelativeToolTip": "Service\\ColaboracionesServices.cs",
               "ViewState": "AgIAABAAAAAAAAAAAAAQwC0AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T14:32:46.072Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-18T14:32:46.072Z"
             },
             {
               "$type": "Document",
@@ -167,14 +152,14 @@
               "RelativeDocumentMoniker": "Service\\HistoriaDeUsuarioService.cs",
               "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Service\\HistoriaDeUsuarioService.cs",
               "RelativeToolTip": "Service\\HistoriaDeUsuarioService.cs",
-              "ViewState": "AgIAAHsAAAAAAAAAAAAUwJUAAAAiAAAAAAAAAA==",
+              "ViewState": "AgIAAIMAAAAAAAAAAAAUwJ8AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-17T22:39:07.359Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "ProyectoService.cs",
               "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Service\\ProyectoService.cs",
               "RelativeDocumentMoniker": "Service\\ProyectoService.cs",
@@ -182,25 +167,49 @@
               "RelativeToolTip": "Service\\ProyectoService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T14:29:26.64Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-18T14:29:26.64Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "HistoriasDeUsuarioController.cs",
               "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Controllers\\HistoriasDeUsuarioController.cs",
               "RelativeDocumentMoniker": "Controllers\\HistoriasDeUsuarioController.cs",
               "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Controllers\\HistoriasDeUsuarioController.cs",
               "RelativeToolTip": "Controllers\\HistoriasDeUsuarioController.cs",
-              "ViewState": "AgIAABkAAAAAAAAAAAAswCQAAAApAAAAAAAAAA==",
+              "ViewState": "AgIAALYAAAAAAAAAAAAIwNEAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-17T22:56:03.6Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 1,
+              "Title": "HistoriaResumenDTO.cs",
+              "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\DTOs\\HistoriaResumenDTO.cs",
+              "RelativeDocumentMoniker": "DTOs\\HistoriaResumenDTO.cs",
+              "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\DTOs\\HistoriaResumenDTO.cs",
+              "RelativeToolTip": "DTOs\\HistoriaResumenDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T02:30:01.216Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ActualizarCriterioDTO.cs",
+              "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\DTOs\\ActualizarCriterioDTO.cs",
+              "RelativeDocumentMoniker": "DTOs\\ActualizarCriterioDTO.cs",
+              "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\DTOs\\ActualizarCriterioDTO.cs",
+              "RelativeToolTip": "DTOs\\ActualizarCriterioDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T15:46:17.842Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "CriteriosAceptacion.cs",
               "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Service\\CriteriosAceptacion.cs",
               "RelativeDocumentMoniker": "Service\\CriteriosAceptacion.cs",
@@ -208,12 +217,11 @@
               "RelativeToolTip": "Service\\CriteriosAceptacion.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T15:30:38.073Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-18T15:30:38.073Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "HistoriaResponseDTO.cs",
               "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\DTOs\\HistoriaResponseDTO.cs",
               "RelativeDocumentMoniker": "DTOs\\HistoriaResponseDTO.cs",
@@ -225,7 +233,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "CriterioResponseDTO.cs",
               "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\DTOs\\CriterioResponseDTO.cs",
               "RelativeDocumentMoniker": "DTOs\\CriterioResponseDTO.cs",
@@ -237,7 +245,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "CriterioDeAceptacion.cs",
               "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Models\\CriterioDeAceptacion.cs",
               "RelativeDocumentMoniker": "Models\\CriterioDeAceptacion.cs",
@@ -245,12 +253,11 @@
               "RelativeToolTip": "Models\\CriterioDeAceptacion.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T21:11:00.755Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T21:11:00.755Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -258,8 +265,7 @@
               "RelativeToolTip": "Program.cs",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAABEAAABSAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T02:03:58.542Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T02:03:58.542Z"
             },
             {
               "$type": "Document",
@@ -284,18 +290,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-17T22:24:42.346Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "HistoriaResumenDTO.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\DTOs\\HistoriaResumenDTO.cs",
-              "RelativeDocumentMoniker": "DTOs\\HistoriaResumenDTO.cs",
-              "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\DTOs\\HistoriaResumenDTO.cs",
-              "RelativeToolTip": "DTOs\\HistoriaResumenDTO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T02:30:01.216Z"
             },
             {
               "$type": "Document",

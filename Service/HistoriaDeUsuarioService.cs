@@ -84,6 +84,31 @@ public class HistoriaDeUsuarioService
         await _proyectosService.ObtenerProyectoPorId(historia.IdProyecto);
         await _colaboracionesService.ValidarPertenencia(historia.IdProyecto, idUsuarioSolicitante);
 
+        // RN-06: historia archivada es de solo lectura
+        if (historia.Archivada)
+            throw new RespuestaError(
+                "La historia está archivada y es de solo lectura.",
+                HttpStatusCode.Conflict
+            );
+
+        // RN-02: si no está en Backlog, no puede quedarse sin criterios de aceptación
+        var idsAEliminar = dto.CriteriosAceptacion
+            .Where(c => c.Eliminar && c.Id.HasValue)
+            .Select(c => c.Id!.Value)
+            .ToHashSet();
+
+        var criteriosRestantes = historia.CriteriosAceptacion
+            .Count(c => !idsAEliminar.Contains(c.Id));
+
+        var criteriosNuevos = dto.CriteriosAceptacion
+            .Count(c => !c.Eliminar && (!c.Id.HasValue || c.Id.Value == 0) && !string.IsNullOrWhiteSpace(c.Descripcion));
+
+        if (historia.Estado != EstadoHistoria.BACKLOG && (criteriosRestantes + criteriosNuevos) == 0)
+            throw new RespuestaError(
+                "Una historia en el tablero no puede quedarse sin criterios de aceptación.",
+                HttpStatusCode.BadRequest
+            );
+
         if (dto.IdResponsable.HasValue)
             await _colaboracionesService.ValidarResponsableEsColaborador(historia.IdProyecto, dto.IdResponsable.Value);
 
@@ -121,7 +146,8 @@ public class HistoriaDeUsuarioService
 
             if (!string.IsNullOrWhiteSpace(item.Descripcion))
             {
-                await _criteriosService.CrearCriterio(historia.Id, item.Descripcion);
+                var creado = await _criteriosService.CrearCriterio(historia.Id, item.Descripcion);
+                historia.CriteriosAceptacion.Add(creado);
             }
         }
 
@@ -133,24 +159,28 @@ public class HistoriaDeUsuarioService
         return response;
     }
 
-    public async Task<List<HistoriaResumenDTO>> ObtenerHistoriasDeUsuarioPorProyecto(int idProyecto, int idUsuarioSolicitante)
+    public async Task<List<HistoriaResumenDTO>> ObtenerHistoriasDeUsuarioPorProyecto(
+     int idProyecto,
+     int idUsuarioSolicitante)
     {
         await _proyectosService.ObtenerProyectoPorId(idProyecto);
         await _colaboracionesService.ValidarPertenencia(idProyecto, idUsuarioSolicitante);
 
         var historias = await _historiaRepo.ObtenerTodos(
-            h => h.IdProyecto == idProyecto
+            h => h.IdProyecto == idProyecto && !h.Archivada
         );
 
         return historias
             .OrderBy(h => h.Id)
             .Select((h, index) => new HistoriaResumenDTO
             {
+                Id = h.Id,
                 NumeroEnProyecto = index + 1,
                 Titulo = h.Titulo,
                 Prioridad = h.Prioridad,
                 Estado = h.Estado,
-                IdResponsable = h.IdResponsable
+                IdResponsable = h.IdResponsable,
+                Archivada = h.Archivada
             })
             .ToList();
     }
