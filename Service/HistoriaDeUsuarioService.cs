@@ -299,6 +299,47 @@ public class HistoriaDeUsuarioService
         return MapearAResponseDto(historia);
     }
 
+    public async Task<List<HistoriaResumenDTO>> ObtenerHistoriasArchivadasPorProyecto(
+        int idProyecto,
+        int idUsuarioSolicitante)
+    {
+        await _proyectosService.ObtenerProyectoPorId(idProyecto);
+        await _colaboracionesService.ValidarPertenencia(idProyecto, idUsuarioSolicitante);
+
+        var historias = await _historiaRepo.ObtenerTodos(
+            h => h.IdProyecto == idProyecto && (h.Archivada || h.Estado == EstadoHistoria.ARCHIVADA)
+        );
+
+        return historias
+            .OrderByDescending(h => h.FechaCierre ?? h.FechaUltimaActualizacion)
+            .ThenBy(h => h.Id)
+            .Select((h, index) => new HistoriaResumenDTO
+            {
+                Id = h.Id,
+                NumeroEnProyecto = index + 1,
+                Titulo = h.Titulo,
+                Prioridad = h.Prioridad,
+                Estado = h.Estado,
+                IdResponsable = h.IdResponsable,
+                Archivada = true
+            })
+            .ToList();
+    }
+
+    public async Task EliminarHistoriaDeUsuario(int idHistoria, int idUsuarioSolicitante)
+    {
+        var historia = await _historiaRepo.ObtenerUno(h => h.Id == idHistoria);
+        if (historia is null)
+            throw new RespuestaError("La historia de usuario no existe.", HttpStatusCode.NotFound);
+
+        await _proyectosService.ObtenerProyectoPorId(historia.IdProyecto);
+
+        // RN-07: eliminación definitiva solo para Administrador (en cualquier estado, incluso archivada)
+        await _colaboracionesService.ValidarEsAdministrador(historia.IdProyecto, idUsuarioSolicitante);
+
+        await _historiaRepo.EliminarUno(historia);
+    }
+
     private static HistoriaResponseDto MapearAResponseDto(HistoriaDeUsuario historia) => new()
     {
         Id = historia.Id,

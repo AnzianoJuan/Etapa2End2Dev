@@ -274,6 +274,77 @@ namespace EtapaDosAPI.Controllers
         }
 
         /// <summary>
+        /// Obtiene el historial de historias archivadas de un proyecto en modo solo lectura (CU-09 / RF-05.6).
+        /// </summary>
+        [HttpGet("proyecto/{idProyecto:int}/archivadas")]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<Respuesta>> ObtenerHistoriasArchivadasPorProyecto([FromRoute] int idProyecto)
+        {
+            try
+            {
+                var idUsuarioSolicitante = ObtenerIdUsuarioActual();
+                var historias = await _service.ObtenerHistoriasArchivadasPorProyecto(idProyecto, idUsuarioSolicitante);
+
+                RespuestaExito exito = new RespuestaExito(
+                    "Historial de historias archivadas obtenido correctamente.",
+                    HttpStatusCode.OK,
+                    historias
+                );
+
+                return StatusCode((int)exito.CodigoEstado, exito.Res);
+            }
+            catch (RespuestaError error)
+            {
+                return StatusCode((int)error.CodigoEstado, error.Res);
+            }
+            catch (Exception error)
+            {
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new Respuesta(error.Message)
+                );
+            }
+        }
+
+        /// <summary>
+        /// Elimina de forma definitiva una historia de usuario (CU-10 / RF-05.7 / RN-07).
+        /// </summary>
+        [HttpDelete("{idHistoria:int}")]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<Respuesta>> EliminarHistoria([FromRoute] int idHistoria)
+        {
+            try
+            {
+                var idUsuarioSolicitante = ObtenerIdUsuarioActual();
+                await _service.EliminarHistoriaDeUsuario(idHistoria, idUsuarioSolicitante);
+
+                RespuestaExito exito = new RespuestaExito(
+                    "Historia de usuario eliminada correctamente.",
+                    HttpStatusCode.OK,
+                    null
+                );
+
+                return StatusCode((int)exito.CodigoEstado, exito.Res);
+            }
+            catch (RespuestaError error)
+            {
+                return StatusCode((int)error.CodigoEstado, error.Res);
+            }
+            catch (Exception error)
+            {
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new Respuesta(error.Message)
+                );
+            }
+        }
+
+
+        /// <summary>
         /// Devuelve temporalmente el ID de un usuario de prueba mientras no se integra JWT.
         /// Usá 2 para probar como Usuario Admin o 3 para probar como Usuario Miembro.
         /// </summary>

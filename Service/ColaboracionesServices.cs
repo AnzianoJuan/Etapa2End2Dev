@@ -32,6 +32,21 @@ public class ColaboracionesService
     }
 
     /// <summary>
+    /// Valida que el usuario tenga rol de Administrador dentro del proyecto (RN-07).
+    /// </summary>
+    public async Task ValidarEsAdministrador(int idProyecto, int idUsuario)
+    {
+        var colaboracion = await ValidarPertenencia(idProyecto, idUsuario);
+        var nombreRol = colaboracion.Rol?.Nombre?.Trim().ToUpperInvariant();
+
+        if (nombreRol is not ("ADMINISTRADOR" or "ADMIN"))
+            throw new RespuestaError(
+                "Solo un Administrador del proyecto puede eliminar historias de usuario.",
+                HttpStatusCode.Forbidden
+            );
+    }
+
+    /// <summary>
     /// Valida que el responsable asignado sea colaborador del proyecto.
     /// </summary>
     public async Task ValidarResponsableEsColaborador(int idProyecto, int idResponsable)
