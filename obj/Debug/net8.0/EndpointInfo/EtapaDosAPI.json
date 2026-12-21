@@ -485,6 +485,10 @@
             "type": "string",
             "nullable": true
           },
+          "cumplido": {
+            "type": "boolean",
+            "nullable": true
+          },
           "eliminar": {
             "type": "boolean"
           }

@@ -27,10 +27,17 @@ public class CriteriosAceptacionService
         return await _criterioRepo.CrearUno(criterio);
     }
 
-    public async Task<CriterioDeAceptacion> ActualizarCriterio(int idHistoria, int idCriterio, string descripcion)
+    public async Task<CriterioDeAceptacion> ActualizarCriterio(
+        int idHistoria,
+        int idCriterio,
+        string descripcion,
+        bool? cumplido = null)
     {
         var criterio = await ObtenerCriterioDeHistoria(idHistoria, idCriterio);
         criterio.Descripcion = descripcion.Trim();
+
+        if (cumplido.HasValue)
+            criterio.Cumplido = cumplido.Value;
 
         return await _criterioRepo.ActualizarUno(criterio);
     }
