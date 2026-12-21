@@ -197,6 +197,44 @@ namespace EtapaDosAPI.Controllers
             }
         }
 
+        /// <summary>
+        /// Mueve una historia de usuario entre estados del backlog y el tablero Kanban (CU-07 / RF-05.4).
+        /// </summary>
+        [HttpPatch("{idHistoria:int}/estado")]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status409Conflict)]
+        public async Task<ActionResult<Respuesta>> MoverHistoria(
+            [FromRoute] int idHistoria,
+            [FromBody] MoverHistoriaDTO dto)
+        {
+            try
+            {
+                var idUsuarioSolicitante = ObtenerIdUsuarioActual();
+                var historiaMovida = await _service.MoverHistoriaDeUsuario(idHistoria, dto, idUsuarioSolicitante);
+
+                RespuestaExito exito = new RespuestaExito(
+                    "Estado de la historia actualizado correctamente.",
+                    HttpStatusCode.OK,
+                    historiaMovida
+                );
+
+                return StatusCode((int)exito.CodigoEstado, exito.Res);
+            }
+            catch (RespuestaError error)
+            {
+                return StatusCode((int)error.CodigoEstado, error.Res);
+            }
+            catch (Exception error)
+            {
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new Respuesta(error.Message)
+                );
+            }
+        }
 
         /// <summary>
         /// Devuelve temporalmente el ID de un usuario de prueba mientras no se integra JWT.

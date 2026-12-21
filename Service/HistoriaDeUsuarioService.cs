@@ -200,6 +200,66 @@ public class HistoriaDeUsuarioService
         return MapearAResponseDto(historia);
     }
 
+    public async Task<HistoriaResponseDto> MoverHistoriaDeUsuario(
+        int idHistoria,
+        MoverHistoriaDTO dto,
+        int idUsuarioSolicitante)
+    {
+        var historia = await _historiaRepo.ObtenerUno(
+            h => h.Id == idHistoria,
+            includes: [h => h.CriteriosAceptacion]
+        );
+        if (historia is null)
+            throw new RespuestaError("La historia de usuario no existe.", HttpStatusCode.NotFound);
+
+        await _proyectosService.ObtenerProyectoPorId(historia.IdProyecto);
+        await _colaboracionesService.ValidarPertenencia(historia.IdProyecto, idUsuarioSolicitante);
+
+        // RN-06: archivada es solo lectura (y bloqueamos mover hacia ARCHIVADA/ELIMINADA desde acá)
+        if (historia.Archivada)
+            throw new RespuestaError(
+                "La historia está archivada y no se puede mover.",
+                HttpStatusCode.Conflict
+            );
+
+        if (dto.NuevoEstado is EstadoHistoria.ARCHIVADA or EstadoHistoria.ELIMINADA)
+            throw new RespuestaError(
+                "Usá los endpoints correspondientes para archivar o eliminar una historia.",
+                HttpStatusCode.BadRequest
+            );
+
+        var estadoAnterior = historia.Estado;
+        var nuevoEstado = dto.NuevoEstado;
+
+        if (estadoAnterior == nuevoEstado)
+            return MapearAResponseDto(historia);
+
+        // RN-02: para salir de BACKLOG hacia cualquier columna del tablero necesita >= 1 criterio
+        if (estadoAnterior == EstadoHistoria.BACKLOG &&
+            nuevoEstado != EstadoHistoria.BACKLOG &&
+            historia.CriteriosAceptacion.Count == 0)
+        {
+            throw new RespuestaError(
+                "La historia necesita al menos un criterio de aceptación para salir del Backlog.",
+                HttpStatusCode.BadRequest
+            );
+        }
+
+        // RN-04: fecha de cierre al entrar o salir de HECHO
+        if (nuevoEstado == EstadoHistoria.HECHO && estadoAnterior != EstadoHistoria.HECHO)
+            historia.FechaCierre = DateTime.UtcNow;
+        else if (estadoAnterior == EstadoHistoria.HECHO && nuevoEstado != EstadoHistoria.HECHO)
+            historia.FechaCierre = null;
+
+        historia.Estado = nuevoEstado;
+        historia.FechaUltimaActualizacion = DateTime.UtcNow;
+
+        await _historiaRepo.ActualizarUno(historia);
+
+        return MapearAResponseDto(historia);
+    }
+
+
     private static HistoriaResponseDto MapearAResponseDto(HistoriaDeUsuario historia) => new()
     {
         Id = historia.Id,
