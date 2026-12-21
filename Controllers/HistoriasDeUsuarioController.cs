@@ -237,6 +237,43 @@ namespace EtapaDosAPI.Controllers
         }
 
         /// <summary>
+        /// Archiva una historia de usuario si está en HECHO (CU-08 / RF-05.5).
+        /// </summary>
+        [HttpPatch("{idHistoria:int}/archivar")]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(Respuesta), StatusCodes.Status409Conflict)]
+        public async Task<ActionResult<Respuesta>> ArchivarHistoria([FromRoute] int idHistoria)
+        {
+            try
+            {
+                var idUsuarioSolicitante = ObtenerIdUsuarioActual();
+                var historiaArchivada = await _service.ArchivarHistoriaDeUsuario(idHistoria, idUsuarioSolicitante);
+
+                RespuestaExito exito = new RespuestaExito(
+                    "Historia de usuario archivada correctamente.",
+                    HttpStatusCode.OK,
+                    historiaArchivada
+                );
+
+                return StatusCode((int)exito.CodigoEstado, exito.Res);
+            }
+            catch (RespuestaError error)
+            {
+                return StatusCode((int)error.CodigoEstado, error.Res);
+            }
+            catch (Exception error)
+            {
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new Respuesta(error.Message)
+                );
+            }
+        }
+
+        /// <summary>
         /// Devuelve temporalmente el ID de un usuario de prueba mientras no se integra JWT.
         /// Usá 2 para probar como Usuario Admin o 3 para probar como Usuario Miembro.
         /// </summary>

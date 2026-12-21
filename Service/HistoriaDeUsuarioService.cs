@@ -260,6 +260,45 @@ public class HistoriaDeUsuarioService
     }
 
 
+    public async Task<HistoriaResponseDto> ArchivarHistoriaDeUsuario(
+        int idHistoria,
+        int idUsuarioSolicitante)
+    {
+        var historia = await _historiaRepo.ObtenerUno(
+            h => h.Id == idHistoria,
+            includes: [h => h.CriteriosAceptacion]
+        );
+        if (historia is null)
+            throw new RespuestaError("La historia de usuario no existe.", HttpStatusCode.NotFound);
+
+        await _proyectosService.ObtenerProyectoPorId(historia.IdProyecto);
+        await _colaboracionesService.ValidarPertenencia(historia.IdProyecto, idUsuarioSolicitante);
+
+        // Bloquea duplicados (RN-06)
+        if (historia.Archivada || historia.Estado == EstadoHistoria.ARCHIVADA)
+            throw new RespuestaError(
+                "La historia ya está archivada.",
+                HttpStatusCode.Conflict
+            );
+
+        // RN-05: solo se puede archivar desde HECHO
+        if (historia.Estado != EstadoHistoria.HECHO)
+            throw new RespuestaError(
+                "Solo se pueden archivar historias en estado HECHO.",
+                HttpStatusCode.BadRequest
+            );
+
+        // RN-04: conserva FechaCierre (si por algún motivo fuera null, la completa)
+        historia.FechaCierre ??= DateTime.UtcNow;
+        historia.Archivada = true;
+        historia.Estado = EstadoHistoria.ARCHIVADA;
+        historia.FechaUltimaActualizacion = DateTime.UtcNow;
+
+        await _historiaRepo.ActualizarUno(historia);
+
+        return MapearAResponseDto(historia);
+    }
+
     private static HistoriaResponseDto MapearAResponseDto(HistoriaDeUsuario historia) => new()
     {
         Id = historia.Id,

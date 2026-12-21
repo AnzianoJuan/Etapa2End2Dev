@@ -134,8 +134,7 @@
               "RelativeToolTip": "DTOs\\MoverHistoriaDTO.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-21T02:56:45.902Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-21T02:56:45.902Z"
             },
             {
               "$type": "Document",
@@ -145,7 +144,7 @@
               "RelativeDocumentMoniker": "Service\\HistoriaDeUsuarioService.cs",
               "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Service\\HistoriaDeUsuarioService.cs",
               "RelativeToolTip": "Service\\HistoriaDeUsuarioService.cs",
-              "ViewState": "AgIAAMgAAAAAAAAAAAAqwAMBAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAANEAAAAAAAAAAAAIwCsBAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-17T22:39:07.359Z",
               "EditorCaption": ""
@@ -172,8 +171,7 @@
               "RelativeToolTip": "Service\\CriteriosAceptacionService.cs",
               "ViewState": "AgIAABYAAAAAAAAAAAAIwDQAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T15:30:38.073Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-18T15:30:38.073Z"
             },
             {
               "$type": "Document",
@@ -185,8 +183,7 @@
               "RelativeToolTip": "Models\\Enums.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T21:08:44.662Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T21:08:44.662Z"
             },
             {
               "$type": "Document",
@@ -196,7 +193,7 @@
               "RelativeDocumentMoniker": "Controllers\\HistoriasDeUsuarioController.cs",
               "ToolTip": "C:\\Users\\juani\\Desktop\\End2Dev\\Etapa2End2Dev-Code\\EtapaDosAPI\\Controllers\\HistoriasDeUsuarioController.cs",
               "RelativeToolTip": "Controllers\\HistoriasDeUsuarioController.cs",
-              "ViewState": "AgIAANYAAAAAAAAAAAAUwN8AAAA4AAAAAAAAAA==",
+              "ViewState": "AgIAAO8AAAAAAAAAAAAUwBEBAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-17T22:56:03.6Z",
               "EditorCaption": ""
